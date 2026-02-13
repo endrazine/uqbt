@@ -1,3 +1,6 @@
+#ifndef __SYMTAB_H__
+#define __SYMTAB_H__
+
 /*
  * Copyright (C) 2001, Sun Microsystems, Inc
  *
@@ -19,9 +22,9 @@
  * 23 Apr 01 - Nathan: Initial version
  */
 
-#include <stdio.h>
-#include <hash_map.h>
-#include <slist.h>
+#include <cstdio>
+#include "hash_map.h"
+#include "slist.h"
 
 /*
  * class SymbolTable
@@ -84,7 +87,7 @@ public:
     };
     
     typedef hash_map<string, TIdent *, hashString> symtab_hash_t;
-    typedef symtab_hash_t::iterator iterator;
+    typedef typename symtab_hash_t::iterator iterator;
     
 public:
     /* construct a new SymbolTable, with a root scope having the given name
@@ -133,7 +136,7 @@ public:
      * such name can be found in the table.
      */
     TIdent *lookup( const string &name, int ns = 0 ) const {
-        for( slist<Scope *>::const_iterator it = scopes.begin();
+        for( typename slist<Scope *>::const_iterator it = scopes.begin();
              it != scopes.end(); it++ ) {
             TIdent *elem = (*it)->lookup(name, ns);
             if( elem != NULL )
@@ -216,7 +219,7 @@ protected:
         /* Delete all elements from this scope */
         void clear( void ) {
             if( ownsIdents ) for( int i=0; i<TNamespaces; i++ ) {
-                for( iterator it = hash[i].begin();
+                for( typename symtab_hash_t::iterator it = hash[i].begin();
                      it != hash[i].end(); it ++ ) {
                     if( it->second ) delete it->second;
                 }
@@ -235,7 +238,7 @@ protected:
      * details.
      */
     Scope *getScopeById( int n ) {
-        slist<Scope *>::iterator it = scopes.begin();
+        typename slist<Scope *>::iterator it = scopes.begin();
         for( int i = (n < 0 ? -n : scopes.size() - n); i > 0; i-- )
             it++;
         return *it;
@@ -246,3 +249,40 @@ protected:
     
 };
     
+
+/*
+ * Simple symbol table class for binary file loaders
+ * Uses bsearch for fast lookups
+ */
+
+// Structure for a symbol table entry
+struct SymTabEnt {
+    const char* pName;      // Pointer to the name
+    ADDRESS dwValue;        // The value (address) of the symbol
+};
+
+typedef SymTabEnt* PSYMTABENT;
+
+// Simple symbol table class
+class SymTab {
+public:
+    SymTab();
+    ~SymTab();
+    
+    int Init(int iNumEnt);                      // Initialize with number of entries
+    void Add(ADDRESS dwAddr, const char* pName); // Add a symbol
+    void Sort();                                 // Sort by address
+    const char* Find(ADDRESS dwAddr);            // Find symbol by address
+    const char* FindNext(ADDRESS& dwAddr);       // Find next symbol
+    const char* FindAfter(ADDRESS& dwAddr);      // Find symbol after address
+    ADDRESS FindSym(const char* pName);          // Find address by name
+    int FindIndex(ADDRESS dwAddr);               // Find index of symbol
+    
+protected:
+    PSYMTABENT m_pEnt;      // Pointer to array of entries
+    int m_iNumEnt;          // Number of entries allocated
+    int m_iCurEnt;          // Number of entries currently used
+    int m_iFindEnt;         // Last entry found (for FindNext)
+};
+
+#endif // __SYMTAB_H__

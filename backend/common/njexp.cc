@@ -194,7 +194,7 @@ void NJExpander::emitLabel(PBB pTgt)
  *              alignto: Data must be aligned to ... in bytes.
  * RETURNS:     New offset in bytes.
  *============================================================================*/
-int NJExpander::alignd(int current, int size, int alignto = 0)
+int NJExpander::alignd(int current, int size, int alignto)
 {
     // Convert bits to bytes (round up)
     size = (size >> 3) + (size & 0x7 ? 1 : 0);

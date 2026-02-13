@@ -21,7 +21,8 @@
 #ifndef codegen_H
 #define codegen_H
 
-#include <iostream.h>
+#include <iostream>
+using namespace std;
 #include <string>
 #include <list>
 #include "type.h"

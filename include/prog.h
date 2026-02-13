@@ -48,6 +48,7 @@ class Prog {
 public:
             Prog();                     // Default constructor
             Prog(const char* name);     // Constructor with name
+            ~Prog() {}              // Destructor
     void    setName(const string& name);// Set the name of this program
     Proc*   newProc(const char* name, ADDRESS uNative, bool bLib = false);
                                         // Returns a pointer to a new proc

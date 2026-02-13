@@ -682,7 +682,10 @@ list<RT*>* RTLInstDict::instantiateRTL(const string& name,
             lname = &itf->second;
     }
     // Retrieve the dictionary entry for the named instruction
-    assert( idict.find(*lname) != idict.end() ); /* lname is in dictionary */
+    if (idict.find(*lname) == idict.end()) {
+        cerr << "Warning: no RTL entry for `" << *lname << "' - skipping\n";
+        return nullptr;
+    }
     TableEntry& entry = idict[*lname];
 
     return instantiateRTL( entry.hrtl, entry.params, actuals );

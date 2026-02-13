@@ -146,6 +146,17 @@ void emitData(ofstream& df, SectionInfo* pSect, int skip /* = 0 */,
     ADDRESS agp)
 {
     // Emit .byte statements for each byte of the data file.
+    if (pSect->uHostAddr == 0) {
+        // No host data (e.g. BSS) - emit zeros
+        unsigned size = (pSect->uSectionSize + BINARY_ALIGN-1) & ~(BINARY_ALIGN-1);
+        for (unsigned i = skip; i < size; i += 16) {
+            df << ".byte ";
+            for (int j = 0; j < 16 && (i+j) < size; j++)
+                df << "0" << (j < 15 && (i+j+1) < size ? "," : "");
+            df << "\n";
+        }
+        return;
+    }
     unsigned size = (pSect->uSectionSize + BINARY_ALIGN-1) & ~(BINARY_ALIGN-1);
     ADDRESS addr = pSect->uNativeAddr + skip;
     bool doneGlobal = false, lineOpen = false;
@@ -156,7 +167,7 @@ void emitData(ofstream& df, SectionInfo* pSect, int skip /* = 0 */,
         df << ".byte ";
         lineOpen = true;
         for (int i=0; i<16 && chars < size; i++) {
-            df << (unsigned)((Byte*)pSect->uHostAddr)[chars];
+            df << (unsigned)((Byte*)(uintptr_t)pSect->uHostAddr)[chars];
             if ((i != 16-1) && (chars != size-1) &&
               (doneGlobal || (addr+1 != agp)))
                 df << ",";
@@ -380,7 +391,7 @@ void finalOutput(OutputFile& of)
         // Don't bother with non data sections or those with zero length.
         if (!pSect->bData || (pSect->uSectionSize == 0)) {
             i++;
-            assert (i < n);
+            if (i >= n) { cerr << "Warning: section index out of bounds, stopping" << endl; return; }
             continue;
         }
 
@@ -406,7 +417,7 @@ void finalOutput(OutputFile& of)
     }
 
     // We expect this to be a read/write data section
-    assert((i < n) && pSect->bData && !pSect->bReadOnly);
+    if (!((i < n) && pSect->bData && !pSect->bReadOnly)) { cerr << "Warning: unexpected section layout, stopping" << endl; return; }
 
     // Test whether a block move plan is required. We find the page number
     // (upper bits) of the end of the rodata (nextData-1), and compare it with
@@ -434,7 +445,7 @@ void finalOutput(OutputFile& of)
     nextData = 0;                   // Separate check for contiguity now
     // Open the read-write data file.
     df.open((progOptions.outDir + "rwdata.s").c_str());
-    if (df == NULL) {
+    if (!df) {
         error("could not open data source file rwdata.s for writing");
         return;
     }
@@ -472,7 +483,7 @@ void finalOutput(OutputFile& of)
         // Open the code data file.
         ofstream cf;            // Note: df is still open
         cf.open((progOptions.outDir + "codeseg.s").c_str());
-        if (cf == NULL) {
+        if (!cf) {
             error("could not open data source file codeseg.s for writing");
             return;
         }

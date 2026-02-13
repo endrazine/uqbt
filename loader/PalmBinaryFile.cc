@@ -114,7 +114,7 @@ bool PalmBinaryFile::RealLoad(const char* sName)
         off = UINT4(p);
         p += 4;
         m_pSections[i].uNativeAddr = off;
-        m_pSections[i].uHostAddr = off + (ADDRESS)m_pImage;
+        m_pSections[i].uHostAddr = off + (ADDRESS)(uintptr_t)m_pImage;
 
         // Guess the length
         if (i > 0) {
@@ -230,7 +230,7 @@ bool PalmBinaryFile::RealLoad(const char* sName)
 //p-(unsigned char*)pData->uHostAddr, pData->uSectionSize);
 
     // Replace the data pointer and size with the uncompressed versions
-    pData->uHostAddr = (ADDRESS)m_pData;
+    pData->uHostAddr = (ADDRESS)(uintptr_t)m_pData;
     pData->uSectionSize = sizeData;
     // May as well make the native address zero; certainly the offset in the
     // file is no longer appropriate (and is confusing)
@@ -248,7 +248,7 @@ void PalmBinaryFile::UnLoad()
 }
 
 // This is provided for completeness only...
-list<SectionInfo*>& PalmBinaryFile::GetEntryPoints(const char* pEntry = "main")
+list<SectionInfo*>& PalmBinaryFile::GetEntryPoints(const char* pEntry)
 {
     list<SectionInfo*>* ret = new list<SectionInfo*>;
     SectionInfo* pSect = GetSectionInfoByName("code1");
@@ -305,7 +305,7 @@ size_t PalmBinaryFile::getImageSize()
 }
 
 // We at least need to be able to name the main function and system calls
-char* PalmBinaryFile::SymbolByAddress(const ADDRESS dwAddr)
+const char* PalmBinaryFile::SymbolByAddress(const ADDRESS dwAddr)
 {
     if ((dwAddr & 0xFFFFF000) == 0xAAAAA000) {
         // This is the convention used to indicate an A-line system call
@@ -421,7 +421,7 @@ ADDRESS PalmBinaryFile::GetMainEntryPoint()
     if (res) {
         // We have the code warrior first jump. Get the addil operand
         int addilOp = (startCode[5] << 16) + startCode[6];
-        SWord* startupCode = (SWord*)((int)startCode + 10 + addilOp);
+        SWord* startupCode = (SWord*)((uintptr_t)startCode + 10 + addilOp);
         // Now check the next 60 SWords for the call to PilotMain
         res = findPattern(startupCode, CWCallMain,
             sizeof(CWCallMain) / sizeof(SWord), 60);
@@ -429,7 +429,7 @@ ADDRESS PalmBinaryFile::GetMainEntryPoint()
             // Get the addil operand
             addilOp = (res[5] << 16) + res[6];
             // That operand plus the address of that operand is PilotMain
-            return (ADDRESS)res + 10 + addilOp - delta;
+            return (ADDRESS)(uintptr_t)res + 10 + addilOp - delta;
         }
         else {
             fprintf( stderr, "Could not find call to PilotMain in CW app\n" );
@@ -442,7 +442,7 @@ ADDRESS PalmBinaryFile::GetMainEntryPoint()
     if (res) {
         // Get the operand to the bsr
         SWord bsrOp = res[7];
-        return (ADDRESS)res + 14 + bsrOp - delta;
+        return (ADDRESS)(uintptr_t)res + 14 + bsrOp - delta;
     }
 
     fprintf(stderr,"Cannot find call to PilotMain\n");

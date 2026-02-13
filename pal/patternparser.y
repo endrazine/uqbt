@@ -84,7 +84,9 @@ typedef arg_pair_ arg_pair;
  *============================================================================*/
 %union{
     char*           str;
-    int*            numPtr;
+    size_t pos = patFile.find_last_of('/');
+    if (pos != string::npos) 
+        patFile.replace(0, pos+1, "");
     string*         String;
     int             num;
     list<string>*   List_string;

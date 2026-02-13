@@ -383,7 +383,7 @@ void ElfBinaryFile::dumpPLT (Elf_Scn *scn, Elf32_Shdr *shdr,
 
 	// Find how many entries in the table
 	int n = shdr->sh_size / shdr->sh_entsize;
-	ADDRESS uHostAddr = (ADDRESS)d->d_buf;
+	ADDRESS uHostAddr = (ADDRESS)(uintptr_t)d->d_buf;
 	for (int i=0; i < n; i++)
 	{
 		// Mike: may need changes for non Sparc!

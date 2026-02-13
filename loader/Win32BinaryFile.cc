@@ -115,7 +115,7 @@ printf("Image Base %08X, real base %p\n", LMMH(m_pPEHeader->Imagebase), base);
       strncpy(m_pSections[i].pSectionName, o->ObjectName, 8);
       m_pSections[i].uNativeAddr=(ADDRESS)(LMMH(o->RVA) +
         LMMH(m_pPEHeader->Imagebase));
-      m_pSections[i].uHostAddr=(ADDRESS)(LMMH(o->RVA) + base);
+      m_pSections[i].uHostAddr=(ADDRESS)(uintptr_t)(LMMH(o->RVA) + base);
       m_pSections[i].uSectionSize=LMMH(o->VirtualSize);
       DWord Flags = LMMH(o->Flags);
       m_pSections[i].bBss       = Flags&0x80?1:0;
@@ -179,7 +179,7 @@ list<const char *> Win32BinaryFile::getDependencyList()
 }
 
 // We at least need to be able to name the main function and system calls
-char* Win32BinaryFile::SymbolByAddress(const ADDRESS dwAddr)
+const char* Win32BinaryFile::SymbolByAddress(const ADDRESS dwAddr)
 {
     if (dwAddr == GetMainEntryPoint())
         return "main";
@@ -188,5 +188,5 @@ char* Win32BinaryFile::SymbolByAddress(const ADDRESS dwAddr)
 
 DWord Win32BinaryFile::getDelta()
 {
-    return (DWord)base - LMMH(m_pPEHeader->Imagebase); 
+    return (DWord)(uintptr_t)base - LMMH(m_pPEHeader->Imagebase); 
 }

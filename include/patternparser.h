@@ -1,27 +1,21 @@
 #ifndef YY_PatternParser_h_included
 #define YY_PatternParser_h_included
+#define YY_USE_CLASS
 
-#line 1 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 1 "/usr/share/bison++/bison.h"
 /* before anything */
 #ifdef c_plusplus
-#ifndef __cplusplus
-#define __cplusplus
+ #ifndef __cplusplus
+  #define __cplusplus
+ #endif
 #endif
-#endif
-#ifdef __cplusplus
-#ifndef YY_USE_CLASS
-#define YY_USE_CLASS
-#endif
-#else
-#endif
-#include <stdio.h>
 
-/* #line 14 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 21 "include/patternparser.h"
+
+ #line 8 "/usr/share/bison++/bison.h"
 #define YY_PatternParser_DEBUG  1
 #define YY_PatternParser_DEBUG_INIT  1
 #define YY_PatternParser_ERROR_VERBOSE 
-#line 36 "pal/patternparser.y"
+#line 48 "pal/patternparser.y"
 
 #include <string>
 #include <map>
@@ -55,7 +49,7 @@ struct arg_pair_ {
 typedef arg_pair_ arg_pair;
 
 
-#line 73 "pal/patternparser.y"
+#line 85 "pal/patternparser.y"
 typedef union{
     char*           str;
     int*            numPtr;
@@ -156,88 +150,85 @@ private: \
     header_os.open((patFile + ".h").c_str()); \
     patFile.replace(0,patFile.find_last_of('/')+1,"");
 
-#line 14 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 21 "/usr/share/bison++/bison.h"
  /* %{ and %header{ and %union, during decl */
 #ifndef YY_PatternParser_COMPATIBILITY
-#ifndef YY_USE_CLASS
-#define  YY_PatternParser_COMPATIBILITY 1
-#else
-#define  YY_PatternParser_COMPATIBILITY 0
-#endif
+ #ifndef YY_USE_CLASS
+  #define  YY_PatternParser_COMPATIBILITY 1
+ #else
+  #define  YY_PatternParser_COMPATIBILITY 0
+ #endif
 #endif
 
 #if YY_PatternParser_COMPATIBILITY != 0
 /* backward compatibility */
-#ifdef YYLTYPE
-#ifndef YY_PatternParser_LTYPE
-#define YY_PatternParser_LTYPE YYLTYPE
+ #ifdef YYLTYPE
+  #ifndef YY_PatternParser_LTYPE
+   #define YY_PatternParser_LTYPE YYLTYPE
 /* WARNING obsolete !!! user defined YYLTYPE not reported into generated header */
 /* use %define LTYPE */
-#endif
-#endif
-#ifdef YYSTYPE
-#ifndef YY_PatternParser_STYPE 
-#define YY_PatternParser_STYPE YYSTYPE
-/* WARNING obsolete !!! user defined YYSTYPE not reported into generated header */
-/* use %define STYPE */
-#endif
-#endif
-#ifdef YYDEBUG
-#ifndef YY_PatternParser_DEBUG
-#define  YY_PatternParser_DEBUG YYDEBUG
-/* WARNING obsolete !!! user defined YYDEBUG not reported into generated header */
-/* use %define DEBUG */
-#endif
-#endif
-#ifdef YY_PatternParser_STYPE
-#ifndef yystype
-#define yystype YY_PatternParser_STYPE
-#endif
-#endif
-/* use goto to be compatible */
-#ifndef YY_PatternParser_USE_GOTO
-#define YY_PatternParser_USE_GOTO 1
-#endif
+  #endif
+ #endif
+/*#ifdef YYSTYPE*/
+  #ifndef YY_PatternParser_STYPE
+   #define YY_PatternParser_STYPE YYSTYPE
+  /* WARNING obsolete !!! user defined YYSTYPE not reported into generated header */
+   /* use %define STYPE */
+  #endif
+/*#endif*/
+ #ifdef YYDEBUG
+  #ifndef YY_PatternParser_DEBUG
+   #define  YY_PatternParser_DEBUG YYDEBUG
+   /* WARNING obsolete !!! user defined YYDEBUG not reported into generated header */
+   /* use %define DEBUG */
+  #endif
+ #endif 
+ /* use goto to be compatible */
+ #ifndef YY_PatternParser_USE_GOTO
+  #define YY_PatternParser_USE_GOTO 1
+ #endif
 #endif
 
 /* use no goto to be clean in C++ */
 #ifndef YY_PatternParser_USE_GOTO
-#define YY_PatternParser_USE_GOTO 0
+ #define YY_PatternParser_USE_GOTO 0
 #endif
 
 #ifndef YY_PatternParser_PURE
 
-/* #line 63 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 212 "include/patternparser.h"
+ #line 65 "/usr/share/bison++/bison.h"
 
-#line 63 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 65 "/usr/share/bison++/bison.h"
 /* YY_PatternParser_PURE */
 #endif
 
-/* #line 65 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 219 "include/patternparser.h"
 
-#line 65 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+ #line 68 "/usr/share/bison++/bison.h"
+
+#line 68 "/usr/share/bison++/bison.h"
 /* prefix */
+
 #ifndef YY_PatternParser_DEBUG
 
-/* #line 67 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 226 "include/patternparser.h"
+ #line 71 "/usr/share/bison++/bison.h"
 
-#line 67 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 71 "/usr/share/bison++/bison.h"
 /* YY_PatternParser_DEBUG */
 #endif
+
 #ifndef YY_PatternParser_LSP_NEEDED
 
-/* #line 70 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 234 "include/patternparser.h"
+ #line 75 "/usr/share/bison++/bison.h"
 
-#line 70 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 75 "/usr/share/bison++/bison.h"
  /* YY_PatternParser_LSP_NEEDED*/
 #endif
+
 /* DEFAULT LTYPE*/
 #ifdef YY_PatternParser_LSP_NEEDED
-#ifndef YY_PatternParser_LTYPE
+ #ifndef YY_PatternParser_LTYPE
+  #ifndef BISON_YYLTYPE_ISDECLARED
+   #define BISON_YYLTYPE_ISDECLARED
 typedef
   struct yyltype
     {
@@ -249,66 +240,83 @@ typedef
       char *text;
    }
   yyltype;
+  #endif
 
-#define YY_PatternParser_LTYPE yyltype
+  #define YY_PatternParser_LTYPE yyltype
+ #endif
 #endif
-#endif
+
 /* DEFAULT STYPE*/
 #ifndef YY_PatternParser_STYPE
-#define YY_PatternParser_STYPE int
+ #define YY_PatternParser_STYPE int
 #endif
+
 /* DEFAULT MISCELANEOUS */
 #ifndef YY_PatternParser_PARSE
-#define YY_PatternParser_PARSE yyparse
+ #define YY_PatternParser_PARSE yyparse
 #endif
+
 #ifndef YY_PatternParser_LEX
-#define YY_PatternParser_LEX yylex
+ #define YY_PatternParser_LEX yylex
 #endif
+
 #ifndef YY_PatternParser_LVAL
-#define YY_PatternParser_LVAL yylval
+ #define YY_PatternParser_LVAL yylval
 #endif
+
 #ifndef YY_PatternParser_LLOC
-#define YY_PatternParser_LLOC yylloc
+ #define YY_PatternParser_LLOC yylloc
 #endif
+
 #ifndef YY_PatternParser_CHAR
-#define YY_PatternParser_CHAR yychar
+ #define YY_PatternParser_CHAR yychar
 #endif
+
 #ifndef YY_PatternParser_NERRS
-#define YY_PatternParser_NERRS yynerrs
+ #define YY_PatternParser_NERRS yynerrs
 #endif
+
 #ifndef YY_PatternParser_DEBUG_FLAG
-#define YY_PatternParser_DEBUG_FLAG yydebug
+ #define YY_PatternParser_DEBUG_FLAG yydebug
 #endif
+
 #ifndef YY_PatternParser_ERROR
-#define YY_PatternParser_ERROR yyerror
+ #define YY_PatternParser_ERROR yyerror
 #endif
 
 #ifndef YY_PatternParser_PARSE_PARAM
-#ifndef __STDC__
-#ifndef __cplusplus
-#ifndef YY_USE_CLASS
-#define YY_PatternParser_PARSE_PARAM
-#ifndef YY_PatternParser_PARSE_PARAM_DEF
-#define YY_PatternParser_PARSE_PARAM_DEF
-#endif
-#endif
-#endif
-#endif
-#ifndef YY_PatternParser_PARSE_PARAM
-#define YY_PatternParser_PARSE_PARAM void
-#endif
+ #ifndef __STDC__
+  #ifndef __cplusplus
+   #ifndef YY_USE_CLASS
+    #define YY_PatternParser_PARSE_PARAM
+    #ifndef YY_PatternParser_PARSE_PARAM_DEF
+     #define YY_PatternParser_PARSE_PARAM_DEF
+    #endif
+   #endif
+  #endif
+ #endif
+ #ifndef YY_PatternParser_PARSE_PARAM
+  #define YY_PatternParser_PARSE_PARAM void
+ #endif
 #endif
 
 /* TOKEN C */
 #ifndef YY_USE_CLASS
 
-#ifndef YY_PatternParser_PURE
-extern YY_PatternParser_STYPE YY_PatternParser_LVAL;
-#endif
+ #ifndef YY_PatternParser_PURE
+  #ifndef yylval
+   extern YY_PatternParser_STYPE YY_PatternParser_LVAL;
+  #else
+   #if yylval != YY_PatternParser_LVAL
+    extern YY_PatternParser_STYPE YY_PatternParser_LVAL;
+   #else
+    #warning "Namespace conflict, disabling some functionality (bison++ only)"
+   #endif
+  #endif
+ #endif
 
 
-/* #line 143 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 312 "include/patternparser.h"
+ #line 169 "/usr/share/bison++/bison.h"
 #define	IDENT	258
 #define	NUM	259
 #define	WILD	260
@@ -320,49 +328,52 @@ extern YY_PatternParser_STYPE YY_PatternParser_LVAL;
 #define	NONE	266
 
 
-#line 143 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 169 "/usr/share/bison++/bison.h"
  /* #defines token */
 /* after #define tokens, before const tokens S5*/
 #else
-#ifndef YY_PatternParser_CLASS
-#define YY_PatternParser_CLASS PatternParser
-#endif
+ #ifndef YY_PatternParser_CLASS
+  #define YY_PatternParser_CLASS PatternParser
+ #endif
 
-#ifndef YY_PatternParser_INHERIT
-#define YY_PatternParser_INHERIT
-#endif
-#ifndef YY_PatternParser_MEMBERS
-#define YY_PatternParser_MEMBERS 
-#endif
-#ifndef YY_PatternParser_LEX_BODY
-#define YY_PatternParser_LEX_BODY  
-#endif
-#ifndef YY_PatternParser_ERROR_BODY
-#define YY_PatternParser_ERROR_BODY  
-#endif
-#ifndef YY_PatternParser_CONSTRUCTOR_PARAM
-#define YY_PatternParser_CONSTRUCTOR_PARAM
-#endif
-/* choose between enum and const */
-#ifndef YY_PatternParser_USE_CONST_TOKEN
-#define YY_PatternParser_USE_CONST_TOKEN 0
-/* yes enum is more compatible with flex,  */
-/* so by default we use it */
-#endif
-#if YY_PatternParser_USE_CONST_TOKEN != 0
-#ifndef YY_PatternParser_ENUM_TOKEN
-#define YY_PatternParser_ENUM_TOKEN yy_PatternParser_enum_token
-#endif
-#endif
+ #ifndef YY_PatternParser_INHERIT
+  #define YY_PatternParser_INHERIT
+ #endif
+
+ #ifndef YY_PatternParser_MEMBERS
+  #define YY_PatternParser_MEMBERS 
+ #endif
+
+ #ifndef YY_PatternParser_LEX_BODY
+  #define YY_PatternParser_LEX_BODY  
+ #endif
+
+ #ifndef YY_PatternParser_ERROR_BODY
+  #define YY_PatternParser_ERROR_BODY  
+ #endif
+
+ #ifndef YY_PatternParser_CONSTRUCTOR_PARAM
+  #define YY_PatternParser_CONSTRUCTOR_PARAM
+ #endif
+ /* choose between enum and const */
+ #ifndef YY_PatternParser_USE_CONST_TOKEN
+  #define YY_PatternParser_USE_CONST_TOKEN 0
+  /* yes enum is more compatible with flex,  */
+  /* so by default we use it */ 
+ #endif
+ #if YY_PatternParser_USE_CONST_TOKEN != 0
+  #ifndef YY_PatternParser_ENUM_TOKEN
+   #define YY_PatternParser_ENUM_TOKEN yy_PatternParser_enum_token
+  #endif
+ #endif
 
 class YY_PatternParser_CLASS YY_PatternParser_INHERIT
 {
-public:
-#if YY_PatternParser_USE_CONST_TOKEN != 0
-/* static const int token ... */
-
-/* #line 182 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 366 "include/patternparser.h"
+public: 
+ #if YY_PatternParser_USE_CONST_TOKEN != 0
+  /* static const int token ... */
+  
+ #line 212 "/usr/share/bison++/bison.h"
 static const int IDENT;
 static const int NUM;
 static const int WILD;
@@ -374,13 +385,12 @@ static const int TYPES;
 static const int NONE;
 
 
-#line 182 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 212 "/usr/share/bison++/bison.h"
  /* decl const */
-#else
-enum YY_PatternParser_ENUM_TOKEN { YY_PatternParser_NULL_TOKEN=0
-
-/* #line 185 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 384 "include/patternparser.h"
+ #else
+  enum YY_PatternParser_ENUM_TOKEN { YY_PatternParser_NULL_TOKEN=0
+  
+ #line 215 "/usr/share/bison++/bison.h"
 	,IDENT=258
 	,NUM=259
 	,WILD=260
@@ -392,32 +402,32 @@ enum YY_PatternParser_ENUM_TOKEN { YY_PatternParser_NULL_TOKEN=0
 	,NONE=266
 
 
-#line 185 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 215 "/usr/share/bison++/bison.h"
  /* enum token */
      }; /* end of enum declaration */
-#endif
+ #endif
 public:
  int YY_PatternParser_PARSE(YY_PatternParser_PARSE_PARAM);
  virtual void YY_PatternParser_ERROR(char *msg) YY_PatternParser_ERROR_BODY;
-#ifdef YY_PatternParser_PURE
-#ifdef YY_PatternParser_LSP_NEEDED
- virtual int  YY_PatternParser_LEX(YY_PatternParser_STYPE *YY_PatternParser_LVAL,YY_PatternParser_LTYPE *YY_PatternParser_LLOC) YY_PatternParser_LEX_BODY;
-#else
- virtual int  YY_PatternParser_LEX(YY_PatternParser_STYPE *YY_PatternParser_LVAL) YY_PatternParser_LEX_BODY;
-#endif
-#else
- virtual int YY_PatternParser_LEX() YY_PatternParser_LEX_BODY;
- YY_PatternParser_STYPE YY_PatternParser_LVAL;
-#ifdef YY_PatternParser_LSP_NEEDED
- YY_PatternParser_LTYPE YY_PatternParser_LLOC;
-#endif
- int YY_PatternParser_NERRS;
- int YY_PatternParser_CHAR;
-#endif
-#if YY_PatternParser_DEBUG != 0
-public:
- int YY_PatternParser_DEBUG_FLAG;	/*  nonzero means print parse trace	*/
-#endif
+ #ifdef YY_PatternParser_PURE
+  #ifdef YY_PatternParser_LSP_NEEDED
+   virtual int  YY_PatternParser_LEX(YY_PatternParser_STYPE *YY_PatternParser_LVAL,YY_PatternParser_LTYPE *YY_PatternParser_LLOC) YY_PatternParser_LEX_BODY;
+  #else
+   virtual int  YY_PatternParser_LEX(YY_PatternParser_STYPE *YY_PatternParser_LVAL) YY_PatternParser_LEX_BODY;
+  #endif
+ #else
+  virtual int YY_PatternParser_LEX() YY_PatternParser_LEX_BODY;
+  YY_PatternParser_STYPE YY_PatternParser_LVAL;
+  #ifdef YY_PatternParser_LSP_NEEDED
+   YY_PatternParser_LTYPE YY_PatternParser_LLOC;
+  #endif
+  int YY_PatternParser_NERRS;
+  int YY_PatternParser_CHAR;
+ #endif
+ #if YY_PatternParser_DEBUG != 0
+  public:
+   int YY_PatternParser_DEBUG_FLAG;	/*  nonzero means print parse trace	*/
+ #endif
 public:
  YY_PatternParser_CLASS(YY_PatternParser_CONSTRUCTOR_PARAM);
 public:
@@ -428,23 +438,23 @@ public:
 
 
 #if YY_PatternParser_COMPATIBILITY != 0
-/* backward compatibility */
-#ifndef YYSTYPE
-#define YYSTYPE YY_PatternParser_STYPE
-#endif
+ /* backward compatibility */
+ /* Removed due to bison problems
+ /#ifndef YYSTYPE
+ / #define YYSTYPE YY_PatternParser_STYPE
+ /#endif*/
 
-#ifndef YYLTYPE
-#define YYLTYPE YY_PatternParser_LTYPE
-#endif
-#ifndef YYDEBUG
-#ifdef YY_PatternParser_DEBUG 
-#define YYDEBUG YY_PatternParser_DEBUG
-#endif
-#endif
+ #ifndef YYLTYPE
+  #define YYLTYPE YY_PatternParser_LTYPE
+ #endif
+ #ifndef YYDEBUG
+  #ifdef YY_PatternParser_DEBUG 
+   #define YYDEBUG YY_PatternParser_DEBUG
+  #endif
+ #endif
 
 #endif
 /* END */
 
-/* #line 236 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 450 "include/patternparser.h"
+ #line 267 "/usr/share/bison++/bison.h"
 #endif

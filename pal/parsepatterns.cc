@@ -1,3 +1,5 @@
+#include <string.h>
+#include <string.h>
 /*==============================================================================
  * FILE:       patternparser.cc
  * OVERVIEW:   Stand alone program that is a driver for the pattern

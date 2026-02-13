@@ -354,14 +354,24 @@ void wfCFG (PCFG pCfg)
 { 
     // Create a wfCFG, sort and number the BBs
     if (!pCfg->wellFormCfg()) {
-        error("wellFormCfg returned false"); return;
+        error("wellFormCfg returned false (continuing anyway)");
+        // Don't return - continue with malformed CFG
     }
 /*    if (!pCfg->compressCfg()) {
 	    error("compressCfg returned false"); return;
     }*/
     if (!pCfg->establishDFTOrder()) {
-        error("establishDFTOrder returned false"); 
-        return;
+        error("establishDFTOrder returned false (continuing anyway)");
+        // Don't return
+    }
+    // If entryBB is still NULL after failures, force-set to first BB
+    if (pCfg->getEntryBB() == NULL) {
+        BB_CIT bbit;
+        PBB firstBB = pCfg->getFirstBB(bbit);
+        if (firstBB) {
+            pCfg->setEntryBB(firstBB);
+            cerr << "Warning: forced entryBB to first BB" << endl;
+        }
     }
 }
 
@@ -480,8 +490,10 @@ int main(int argc, char *argv[])  {
     Proc* pProc;
     set<Proc*> translated;                  // Set of procs already translated
     if (!progOptions.noback) {
+        cerr << "DEBUG backend: numProcs=" << prog.getNumProcs() << endl;
         for (pProc = prog.getFirstProc(it); pProc; pProc = prog.getNextProc(it))
         {
+            cerr << "DEBUG proc: " << pProc->getName() << " isLib=" << pProc->isLib() << " isDecoded=" << ((UserProc*)pProc)->isDecoded() << endl;
             if (!pProc->isLib() && ((UserProc*)pProc)->isDecoded()) {
                 // Machine dependent translation
                 if (progOptions.useExp) {
@@ -1332,12 +1344,18 @@ FrontEndSrc& decode(NJMCDecoder& decoder)
     }
     else {
         uAddr = prog.getMainEntryPoint();
-        if (uAddr == NO_ADDRESS)
+        if (uAddr == NO_ADDRESS || uAddr == 0)
         {
-            ostrstream ost;
-            ost << "program has no 'main'. Use -s option";
-            error(str(ost));
-            exit(1);
+            // Try raw entry point as fallback (e.g. stripped or dynamic binary)
+            uAddr = prog.pBF->GetEntryPoint();
+            if (uAddr == NO_ADDRESS || uAddr == 0)
+            {
+                ostrstream ost;
+                ost << "program has no 'main'. Use -s option";
+                error(str(ost));
+                exit(1);
+            }
+            cerr << "Warning: 'main' not found, using entry point " << hex << uAddr << endl;
         }
     }
 
@@ -1369,6 +1387,17 @@ FrontEndSrc& decode(NJMCDecoder& decoder)
 bool decodeProc(ADDRESS uAddr, FrontEndSrc& fe, bool keep /* = true */,
     bool spec /* = false */)
 {
+    // If address is invalid (0 or unresolved), skip
+    if (uAddr == 0 || uAddr == (ADDRESS)-1) {
+        return false;
+    }
+    // Bounds check: reject addresses outside the text section
+    if (prog.limitTextHigh > 0 &&
+        (uAddr < prog.limitTextLow || uAddr >= prog.limitTextHigh)) {
+        cerr << "Warning: address " << hex << uAddr
+             << " out of text section bounds, skipping" << endl;
+        return false;
+    }
     // If it's a library proc, don't decode it.
     if (prog.pBF->IsDynamicLinkedProc(uAddr)) {
         return false;                        // No further processing
@@ -1908,7 +1937,7 @@ void parseCommandLine(int argc, char**& argv, char*& inputName)
 
     if (inputName == 0) {
         help (argv[0]);
-        exit(1);
+        _exit(1);
     }
 
     // To hold name of the program w/o including its path

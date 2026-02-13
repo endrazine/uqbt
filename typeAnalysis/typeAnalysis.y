@@ -18,6 +18,15 @@ class tokenType;
 %}
 
 %{
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cstddef>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+using namespace std;
 #include "typeLex.h"
 %}
 

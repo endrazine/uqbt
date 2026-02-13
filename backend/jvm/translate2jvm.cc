@@ -1865,7 +1865,7 @@ void translate2j(UserProc* proc) {
 	streamOpen = true;
 	emitClassFileHeader(os); // emit the header
     }
-    if (outStream == 0) {
+    if (!outStream) {
 	ostrstream ost;
 	ost << "Could not open " << p << " for writing";
 	error(str(ost));

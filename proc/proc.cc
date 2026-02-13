@@ -1685,7 +1685,7 @@ void UserProc::checkReturnPassBB(const PBB pBB, HLCall* pCall, int returnLocBit,
             // returns to this location
             ADDRESS uDest = pCall->getFixedDest();
             UserProc* callee = (UserProc*)prog.findProc(uDest);
-            if (callee && (int)callee != -1 && !callee->isLib())
+            if (callee && (long)callee != -1 && !callee->isLib())
                 callee->setReturnType(returnLoc, retLocations);
             // We must also set the return location for the call (so that the
             // back end assigns the result of the call).

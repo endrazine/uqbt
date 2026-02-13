@@ -23,10 +23,11 @@
 #include "typeLex.h"
 #include <string>
 #include <list>
-#include <iostream.h>
+#include <iostream>
+using namespace std;
 #include <sys/types.h>
-#include <stdlib.h>
-#include <stdio.h>
+#include <cstdlib>
+#include <cstdio>
 
 
 /**********************************************************************

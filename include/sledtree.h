@@ -38,11 +38,11 @@
 
 #include <vector>
 #include <string>
-#include <hash_map.h>
+#include "hash_map.h"
 #include <map>
 #include <list>
-#include <stdlib.h>
-#include <stdio.h>
+#include <cstdlib>
+#include <cstdio>
 #include "bitstring.h"
 #include "symtab.h"
 

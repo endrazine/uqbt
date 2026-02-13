@@ -1,0 +1,6 @@
+uqbt-pent2sparc: UQBT binary translator, Pentium (x86) source -> SPARC target
+Built: Fri Feb 13 16:32:26 CET 2026
+Source: ~/solution/tools-src/translator-uqbt/uqbt/
+Usage: uqbt-pent2sparc <input.i386> [-o <outdir>]
+Output: Directory with translated .c files, .s data sections, Makefile
+Notes: Requires static or non-PIE ELF 32-bit x86 binaries for best results

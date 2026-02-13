@@ -1,4 +1,5 @@
 /*
+#include <cstdint>
  * Copyright (C) 1997-2001, The University of Queensland
  * Copyright (C) 2000-2001, Sun Microsystems, Inc
  *
@@ -241,7 +242,7 @@ void BasicBlock::storeUseDefineStruct(BBBlock& inBlock)
  * PARAMETERS:      BasicBlock * prevBlock, used to find the parent BB 
  * RETURNS:         <nothing>
  *============================================================================*/
-void BasicBlock::propagateType(BasicBlock * prevBlock, bool endCase = false){
+void BasicBlock::propagateType(BasicBlock * prevBlock, bool endCase){
 
     // Remember to clear it before and after type propagation
     m_iTraversed = 1;
@@ -453,7 +454,7 @@ void BasicBlock::print(ostream& os) const
         case COMPCALL:  os << "Computed call BB"; break;
         case INVALID:   os << "Invalid BB"; break;
     }
-    os << " (0x" << hex << (unsigned int)this << "):\n";
+    os << " (0x" << hex << (uintptr_t)this << "):\n";
     if (m_pRtls)                    // Can be zero if e.g. INVALID
     {
         HRTLList_CIT rit;
@@ -720,7 +721,7 @@ void BasicBlock::writeBBFile(ofstream& of, int iFirst, int iLast)
     // Output each in-edge (by now an index)
     vector<PBB>::const_iterator it;
     for (it = m_InEdges.begin(); it != m_InEdges.end(); it++)
-        of <<  (int)*it << " ";
+        of << (long)*it << " ";
     of << endl;
 
     // Output the number of out edges
@@ -728,7 +729,7 @@ void BasicBlock::writeBBFile(ofstream& of, int iFirst, int iLast)
     of << iNumOut << "  ";
     // Output each out-edge (by now an index)
     for (it = m_OutEdges.begin(); it != m_OutEdges.end(); it++)
-        of << (int)*it << " ";
+        of << (long)*it << " ";
     of << endl;
 
     // Ignore the rest (for now at least)

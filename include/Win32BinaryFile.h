@@ -146,7 +146,7 @@ public:
   virtual ADDRESS GetMainEntryPoint();
   virtual ADDRESS GetEntryPoint();
   DWord getDelta();
-        char*   SymbolByAddress(const ADDRESS dwAddr);  // Get sym from addr
+        const char* SymbolByAddress(const ADDRESS dwAddr);  // Get sym from addr
 
 //
 //      --      --      --      --      --      --      --      --      --

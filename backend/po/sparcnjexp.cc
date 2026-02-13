@@ -189,7 +189,7 @@ void SparcNJExpander::clearLocations()
  *              idx:     Index to location (for input params).
  * RETURNS:     Location indentifier.
  *============================================================================*/
-Location SparcNJExpander::getNewLocation(Location stgType, int idx = 0)
+Location SparcNJExpander::getNewLocation(Location stgType, int idx)
 {
     Location loc;   // Auxiliar location
 
@@ -422,7 +422,7 @@ Location SparcNJExpander::getLocation(const SemStr* pExp, Type cType)
  *              isParam: Should the location be loaded into an argument?.
  * RETURNS:     Local location.
  *============================================================================*/
-Location SparcNJExpander::fetch(Location loc, bool isParam = false)
+Location SparcNJExpander::fetch(Location loc, bool isParam)
 {
     // If location is a local register or invalid, just bypass
     if (IS_TGT_L(loc) || loc == INVALID_LOCATION)

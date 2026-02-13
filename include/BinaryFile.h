@@ -123,7 +123,7 @@ class BinaryFile {
      * determine the appropriate type, and then return an instance of
      * the appropriate subclass.
      */
-    static BinaryFile *BinaryFile::getInstanceFor(const char *sName);
+    static BinaryFile *getInstanceFor(const char *sName);
     static BinaryFile *Load( const char *sName );
     
 // General loader functions

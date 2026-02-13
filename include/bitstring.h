@@ -10,7 +10,7 @@
 
 #include <vector>
 #include <set>
-#include <stdio.h>
+#include <cstdio>
 
 using namespace std;
 

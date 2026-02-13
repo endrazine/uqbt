@@ -208,7 +208,7 @@ int ElfBinaryFile::ProcessElfFile()
         pName = elf_strptr (m_elf, shstrndx, (size_t)pShdr->sh_name);
         m_pSections[i].pSectionName = pName;
         d = elf_getdata(scn, NULL);
-        if (d) m_pSections[i].uHostAddr = (ADDRESS)d->d_buf;
+        if (d) m_pSections[i].uHostAddr = (ADDRESS)(uintptr_t)d->d_buf;
         else m_pSections[i].uHostAddr = 0;
         m_pSections[i].uNativeAddr = pShdr->sh_addr;
         m_pSections[i].uType = pShdr->sh_type;
@@ -330,7 +330,7 @@ void ElfBinaryFile::AddSyms(const char* sSymSect, const char* sStrSect)
             ADDRESS val = (ADDRESS)m_pSym[i].st_value;
             string str(GetStrPtr(idx, m_pSym[i].st_name));
             // Hack of the "@@GLIBC_2.0" of Linux, if present
-            unsigned pos;
+            size_t pos;
             if ((pos = str.find("@@")) != string::npos)
                 str.erase(pos);
             map<ADDRESS, string>::iterator aa = m_SymA.find(val);
@@ -573,7 +573,7 @@ int ElfBinaryFile::GetDistanceByName(const char* sName)
 
 ADDRESS ElfBinaryFile::GetFirstHeaderAddress()
 {
-    return (ADDRESS) elf32_getehdr (m_elf);
+    return (ADDRESS)(uintptr_t)elf32_getehdr (m_elf);
 }
 
 Elf32_Phdr* ElfBinaryFile::GetProgHeader(int idx)
@@ -672,7 +672,7 @@ bool ElfBinaryFile::IsDynamicLinkedProc(ADDRESS uNative)
 // Item 0 is the main() function; items 1 and 2 are .init and .fini
 //
 list<SectionInfo*>& ElfBinaryFile::GetEntryPoints(
-    const char* pEntry = "main")
+    const char* pEntry)
 {
     SectionInfo* pSect = GetSectionInfoByName(".text");
     ADDRESS uMain = GetAddressByName(pEntry, true);

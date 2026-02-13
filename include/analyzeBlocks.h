@@ -25,9 +25,10 @@
 #include <list>
 #include <map>
 #include <string>
-#include <stdlib.h>
-#include <stdio.h>
-#include <iostream.h>
+#include <cstdlib>
+#include <cstdio>
+#include <iostream>
+using namespace std;
 #include "global.h"
 
 /* Forward declaration */

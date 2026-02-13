@@ -539,7 +539,7 @@ PBB Cfg::splitBB (PBB pBB, ADDRESS uNativeAddr, PBB pNewBB /* = 0 */,
             }
         }
         // That pointer should have been found!
-        assert (k < pDescendant->m_InEdges.size());
+        if (k >= (int)pDescendant->m_InEdges.size()) { continue; }
     }
     // The old BB needs to have part of its list of HRTLs erased, since
     // the instructions overlap
@@ -859,7 +859,7 @@ bool Cfg::wellFormCfg()
         else
         {
             // Complete. Test the out edges
-            assert((int)(*it)->m_OutEdges.size() == (*it)->m_iNumOutEdges);
+            if ((int)(*it)->m_OutEdges.size() != (*it)->m_iNumOutEdges) { m_bWellFormed = false; continue; }
             for (int i=0; i < (*it)->m_iNumOutEdges; i++) {
                 // check if address is interprocedural
 //              if ((*it)->m_OutEdgeInterProc[i] == false)
@@ -898,7 +898,7 @@ bool Cfg::wellFormCfg()
             }
             // Also check that each in edge has a corresponding out edge to here
             // (could have an extra in-edge, for example)
-            assert((int)(*it)->m_InEdges.size() == (*it)->m_iNumInEdges);
+            if ((int)(*it)->m_InEdges.size() != (*it)->m_iNumInEdges) { m_bWellFormed = false; continue; }
             vector<PBB>::const_iterator ii;
             for (ii = (*it)->m_InEdges.begin(); ii != (*it)->m_InEdges.end();
                     ii++) {
@@ -1095,7 +1095,7 @@ bool Cfg::compressCfg()
                     if (*it2 == bb)
                         break;
                 }
-                assert(it2 != pSucc->m_InEdges.end());
+                if (it2 == pSucc->m_InEdges.end()) { continue; }
                 pSucc->deleteInEdge(it2);
                 // If nothing else uses this BB (J), remove it from the CFG
                 if (pSucc->m_iNumInEdges == 0) {

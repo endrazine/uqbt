@@ -176,7 +176,7 @@ public:
     /*
      * Get a list of types to cast a given list of actual parameters to
      */
-    list<Type>* Proc::getParamTypeList(const list<SemStr>& actuals);
+    list<Type>* getParamTypeList(const list<SemStr>& actuals);
 
     /*
      * Get the formal parameters of this procedure

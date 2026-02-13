@@ -1,27 +1,21 @@
 #ifndef YY_CSRParser_h_included
 #define YY_CSRParser_h_included
+#define YY_USE_CLASS
 
-#line 1 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 1 "/usr/share/bison++/bison.h"
 /* before anything */
 #ifdef c_plusplus
-#ifndef __cplusplus
-#define __cplusplus
+ #ifndef __cplusplus
+  #define __cplusplus
+ #endif
 #endif
-#endif
-#ifdef __cplusplus
-#ifndef YY_USE_CLASS
-#define YY_USE_CLASS
-#endif
-#else
-#endif
-#include <stdio.h>
 
-/* #line 14 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 21 "include/csrparser.h"
+
+ #line 8 "/usr/share/bison++/bison.h"
 #define YY_CSRParser_DEBUG  1
 #define YY_CSRParser_DEBUG_INIT  1
 #define YY_CSRParser_ERROR_VERBOSE 
-#line 33 "pal/csrparser.y"
+#line 45 "pal/csrparser.y"
 
 #include "global.h"
 #include "ss.h"
@@ -36,7 +30,7 @@
 
 class CSRScanner;
 
-#line 51 "pal/csrparser.y"
+#line 63 "pal/csrparser.y"
 typedef union {
     char*                   str;
     int                     num;
@@ -166,88 +160,85 @@ private: \
     bool& stackInverted; \
 
 
-#line 14 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 21 "/usr/share/bison++/bison.h"
  /* %{ and %header{ and %union, during decl */
 #ifndef YY_CSRParser_COMPATIBILITY
-#ifndef YY_USE_CLASS
-#define  YY_CSRParser_COMPATIBILITY 1
-#else
-#define  YY_CSRParser_COMPATIBILITY 0
-#endif
+ #ifndef YY_USE_CLASS
+  #define  YY_CSRParser_COMPATIBILITY 1
+ #else
+  #define  YY_CSRParser_COMPATIBILITY 0
+ #endif
 #endif
 
 #if YY_CSRParser_COMPATIBILITY != 0
 /* backward compatibility */
-#ifdef YYLTYPE
-#ifndef YY_CSRParser_LTYPE
-#define YY_CSRParser_LTYPE YYLTYPE
+ #ifdef YYLTYPE
+  #ifndef YY_CSRParser_LTYPE
+   #define YY_CSRParser_LTYPE YYLTYPE
 /* WARNING obsolete !!! user defined YYLTYPE not reported into generated header */
 /* use %define LTYPE */
-#endif
-#endif
-#ifdef YYSTYPE
-#ifndef YY_CSRParser_STYPE 
-#define YY_CSRParser_STYPE YYSTYPE
-/* WARNING obsolete !!! user defined YYSTYPE not reported into generated header */
-/* use %define STYPE */
-#endif
-#endif
-#ifdef YYDEBUG
-#ifndef YY_CSRParser_DEBUG
-#define  YY_CSRParser_DEBUG YYDEBUG
-/* WARNING obsolete !!! user defined YYDEBUG not reported into generated header */
-/* use %define DEBUG */
-#endif
-#endif
-#ifdef YY_CSRParser_STYPE
-#ifndef yystype
-#define yystype YY_CSRParser_STYPE
-#endif
-#endif
-/* use goto to be compatible */
-#ifndef YY_CSRParser_USE_GOTO
-#define YY_CSRParser_USE_GOTO 1
-#endif
+  #endif
+ #endif
+/*#ifdef YYSTYPE*/
+  #ifndef YY_CSRParser_STYPE
+   #define YY_CSRParser_STYPE YYSTYPE
+  /* WARNING obsolete !!! user defined YYSTYPE not reported into generated header */
+   /* use %define STYPE */
+  #endif
+/*#endif*/
+ #ifdef YYDEBUG
+  #ifndef YY_CSRParser_DEBUG
+   #define  YY_CSRParser_DEBUG YYDEBUG
+   /* WARNING obsolete !!! user defined YYDEBUG not reported into generated header */
+   /* use %define DEBUG */
+  #endif
+ #endif 
+ /* use goto to be compatible */
+ #ifndef YY_CSRParser_USE_GOTO
+  #define YY_CSRParser_USE_GOTO 1
+ #endif
 #endif
 
 /* use no goto to be clean in C++ */
 #ifndef YY_CSRParser_USE_GOTO
-#define YY_CSRParser_USE_GOTO 0
+ #define YY_CSRParser_USE_GOTO 0
 #endif
 
 #ifndef YY_CSRParser_PURE
 
-/* #line 63 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 222 "include/csrparser.h"
+ #line 65 "/usr/share/bison++/bison.h"
 
-#line 63 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 65 "/usr/share/bison++/bison.h"
 /* YY_CSRParser_PURE */
 #endif
 
-/* #line 65 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 229 "include/csrparser.h"
 
-#line 65 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+ #line 68 "/usr/share/bison++/bison.h"
+
+#line 68 "/usr/share/bison++/bison.h"
 /* prefix */
+
 #ifndef YY_CSRParser_DEBUG
 
-/* #line 67 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 236 "include/csrparser.h"
+ #line 71 "/usr/share/bison++/bison.h"
 
-#line 67 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 71 "/usr/share/bison++/bison.h"
 /* YY_CSRParser_DEBUG */
 #endif
+
 #ifndef YY_CSRParser_LSP_NEEDED
 
-/* #line 70 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 244 "include/csrparser.h"
+ #line 75 "/usr/share/bison++/bison.h"
 
-#line 70 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 75 "/usr/share/bison++/bison.h"
  /* YY_CSRParser_LSP_NEEDED*/
 #endif
+
 /* DEFAULT LTYPE*/
 #ifdef YY_CSRParser_LSP_NEEDED
-#ifndef YY_CSRParser_LTYPE
+ #ifndef YY_CSRParser_LTYPE
+  #ifndef BISON_YYLTYPE_ISDECLARED
+   #define BISON_YYLTYPE_ISDECLARED
 typedef
   struct yyltype
     {
@@ -259,66 +250,83 @@ typedef
       char *text;
    }
   yyltype;
+  #endif
 
-#define YY_CSRParser_LTYPE yyltype
+  #define YY_CSRParser_LTYPE yyltype
+ #endif
 #endif
-#endif
+
 /* DEFAULT STYPE*/
 #ifndef YY_CSRParser_STYPE
-#define YY_CSRParser_STYPE int
+ #define YY_CSRParser_STYPE int
 #endif
+
 /* DEFAULT MISCELANEOUS */
 #ifndef YY_CSRParser_PARSE
-#define YY_CSRParser_PARSE yyparse
+ #define YY_CSRParser_PARSE yyparse
 #endif
+
 #ifndef YY_CSRParser_LEX
-#define YY_CSRParser_LEX yylex
+ #define YY_CSRParser_LEX yylex
 #endif
+
 #ifndef YY_CSRParser_LVAL
-#define YY_CSRParser_LVAL yylval
+ #define YY_CSRParser_LVAL yylval
 #endif
+
 #ifndef YY_CSRParser_LLOC
-#define YY_CSRParser_LLOC yylloc
+ #define YY_CSRParser_LLOC yylloc
 #endif
+
 #ifndef YY_CSRParser_CHAR
-#define YY_CSRParser_CHAR yychar
+ #define YY_CSRParser_CHAR yychar
 #endif
+
 #ifndef YY_CSRParser_NERRS
-#define YY_CSRParser_NERRS yynerrs
+ #define YY_CSRParser_NERRS yynerrs
 #endif
+
 #ifndef YY_CSRParser_DEBUG_FLAG
-#define YY_CSRParser_DEBUG_FLAG yydebug
+ #define YY_CSRParser_DEBUG_FLAG yydebug
 #endif
+
 #ifndef YY_CSRParser_ERROR
-#define YY_CSRParser_ERROR yyerror
+ #define YY_CSRParser_ERROR yyerror
 #endif
 
 #ifndef YY_CSRParser_PARSE_PARAM
-#ifndef __STDC__
-#ifndef __cplusplus
-#ifndef YY_USE_CLASS
-#define YY_CSRParser_PARSE_PARAM
-#ifndef YY_CSRParser_PARSE_PARAM_DEF
-#define YY_CSRParser_PARSE_PARAM_DEF
-#endif
-#endif
-#endif
-#endif
-#ifndef YY_CSRParser_PARSE_PARAM
-#define YY_CSRParser_PARSE_PARAM void
-#endif
+ #ifndef __STDC__
+  #ifndef __cplusplus
+   #ifndef YY_USE_CLASS
+    #define YY_CSRParser_PARSE_PARAM
+    #ifndef YY_CSRParser_PARSE_PARAM_DEF
+     #define YY_CSRParser_PARSE_PARAM_DEF
+    #endif
+   #endif
+  #endif
+ #endif
+ #ifndef YY_CSRParser_PARSE_PARAM
+  #define YY_CSRParser_PARSE_PARAM void
+ #endif
 #endif
 
 /* TOKEN C */
 #ifndef YY_USE_CLASS
 
-#ifndef YY_CSRParser_PURE
-extern YY_CSRParser_STYPE YY_CSRParser_LVAL;
-#endif
+ #ifndef YY_CSRParser_PURE
+  #ifndef yylval
+   extern YY_CSRParser_STYPE YY_CSRParser_LVAL;
+  #else
+   #if yylval != YY_CSRParser_LVAL
+    extern YY_CSRParser_STYPE YY_CSRParser_LVAL;
+   #else
+    #warning "Namespace conflict, disabling some functionality (bison++ only)"
+   #endif
+  #endif
+ #endif
 
 
-/* #line 143 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 322 "include/csrparser.h"
+ #line 169 "/usr/share/bison++/bison.h"
 #define	MEM_IDX	258
 #define	REG_ID	259
 #define	IDENT	260
@@ -353,49 +361,52 @@ extern YY_CSRParser_STYPE YY_CSRParser_LVAL;
 #define	BYTES	289
 
 
-#line 143 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 169 "/usr/share/bison++/bison.h"
  /* #defines token */
 /* after #define tokens, before const tokens S5*/
 #else
-#ifndef YY_CSRParser_CLASS
-#define YY_CSRParser_CLASS CSRParser
-#endif
+ #ifndef YY_CSRParser_CLASS
+  #define YY_CSRParser_CLASS CSRParser
+ #endif
 
-#ifndef YY_CSRParser_INHERIT
-#define YY_CSRParser_INHERIT
-#endif
-#ifndef YY_CSRParser_MEMBERS
-#define YY_CSRParser_MEMBERS 
-#endif
-#ifndef YY_CSRParser_LEX_BODY
-#define YY_CSRParser_LEX_BODY  
-#endif
-#ifndef YY_CSRParser_ERROR_BODY
-#define YY_CSRParser_ERROR_BODY  
-#endif
-#ifndef YY_CSRParser_CONSTRUCTOR_PARAM
-#define YY_CSRParser_CONSTRUCTOR_PARAM
-#endif
-/* choose between enum and const */
-#ifndef YY_CSRParser_USE_CONST_TOKEN
-#define YY_CSRParser_USE_CONST_TOKEN 0
-/* yes enum is more compatible with flex,  */
-/* so by default we use it */
-#endif
-#if YY_CSRParser_USE_CONST_TOKEN != 0
-#ifndef YY_CSRParser_ENUM_TOKEN
-#define YY_CSRParser_ENUM_TOKEN yy_CSRParser_enum_token
-#endif
-#endif
+ #ifndef YY_CSRParser_INHERIT
+  #define YY_CSRParser_INHERIT
+ #endif
+
+ #ifndef YY_CSRParser_MEMBERS
+  #define YY_CSRParser_MEMBERS 
+ #endif
+
+ #ifndef YY_CSRParser_LEX_BODY
+  #define YY_CSRParser_LEX_BODY  
+ #endif
+
+ #ifndef YY_CSRParser_ERROR_BODY
+  #define YY_CSRParser_ERROR_BODY  
+ #endif
+
+ #ifndef YY_CSRParser_CONSTRUCTOR_PARAM
+  #define YY_CSRParser_CONSTRUCTOR_PARAM
+ #endif
+ /* choose between enum and const */
+ #ifndef YY_CSRParser_USE_CONST_TOKEN
+  #define YY_CSRParser_USE_CONST_TOKEN 0
+  /* yes enum is more compatible with flex,  */
+  /* so by default we use it */ 
+ #endif
+ #if YY_CSRParser_USE_CONST_TOKEN != 0
+  #ifndef YY_CSRParser_ENUM_TOKEN
+   #define YY_CSRParser_ENUM_TOKEN yy_CSRParser_enum_token
+  #endif
+ #endif
 
 class YY_CSRParser_CLASS YY_CSRParser_INHERIT
 {
-public:
-#if YY_CSRParser_USE_CONST_TOKEN != 0
-/* static const int token ... */
-
-/* #line 182 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 399 "include/csrparser.h"
+public: 
+ #if YY_CSRParser_USE_CONST_TOKEN != 0
+  /* static const int token ... */
+  
+ #line 212 "/usr/share/bison++/bison.h"
 static const int MEM_IDX;
 static const int REG_ID;
 static const int IDENT;
@@ -430,13 +441,12 @@ static const int ALIGNMENT;
 static const int BYTES;
 
 
-#line 182 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 212 "/usr/share/bison++/bison.h"
  /* decl const */
-#else
-enum YY_CSRParser_ENUM_TOKEN { YY_CSRParser_NULL_TOKEN=0
-
-/* #line 185 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 440 "include/csrparser.h"
+ #else
+  enum YY_CSRParser_ENUM_TOKEN { YY_CSRParser_NULL_TOKEN=0
+  
+ #line 215 "/usr/share/bison++/bison.h"
 	,MEM_IDX=258
 	,REG_ID=259
 	,IDENT=260
@@ -471,32 +481,32 @@ enum YY_CSRParser_ENUM_TOKEN { YY_CSRParser_NULL_TOKEN=0
 	,BYTES=289
 
 
-#line 185 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h"
+#line 215 "/usr/share/bison++/bison.h"
  /* enum token */
      }; /* end of enum declaration */
-#endif
+ #endif
 public:
  int YY_CSRParser_PARSE(YY_CSRParser_PARSE_PARAM);
  virtual void YY_CSRParser_ERROR(char *msg) YY_CSRParser_ERROR_BODY;
-#ifdef YY_CSRParser_PURE
-#ifdef YY_CSRParser_LSP_NEEDED
- virtual int  YY_CSRParser_LEX(YY_CSRParser_STYPE *YY_CSRParser_LVAL,YY_CSRParser_LTYPE *YY_CSRParser_LLOC) YY_CSRParser_LEX_BODY;
-#else
- virtual int  YY_CSRParser_LEX(YY_CSRParser_STYPE *YY_CSRParser_LVAL) YY_CSRParser_LEX_BODY;
-#endif
-#else
- virtual int YY_CSRParser_LEX() YY_CSRParser_LEX_BODY;
- YY_CSRParser_STYPE YY_CSRParser_LVAL;
-#ifdef YY_CSRParser_LSP_NEEDED
- YY_CSRParser_LTYPE YY_CSRParser_LLOC;
-#endif
- int YY_CSRParser_NERRS;
- int YY_CSRParser_CHAR;
-#endif
-#if YY_CSRParser_DEBUG != 0
-public:
- int YY_CSRParser_DEBUG_FLAG;	/*  nonzero means print parse trace	*/
-#endif
+ #ifdef YY_CSRParser_PURE
+  #ifdef YY_CSRParser_LSP_NEEDED
+   virtual int  YY_CSRParser_LEX(YY_CSRParser_STYPE *YY_CSRParser_LVAL,YY_CSRParser_LTYPE *YY_CSRParser_LLOC) YY_CSRParser_LEX_BODY;
+  #else
+   virtual int  YY_CSRParser_LEX(YY_CSRParser_STYPE *YY_CSRParser_LVAL) YY_CSRParser_LEX_BODY;
+  #endif
+ #else
+  virtual int YY_CSRParser_LEX() YY_CSRParser_LEX_BODY;
+  YY_CSRParser_STYPE YY_CSRParser_LVAL;
+  #ifdef YY_CSRParser_LSP_NEEDED
+   YY_CSRParser_LTYPE YY_CSRParser_LLOC;
+  #endif
+  int YY_CSRParser_NERRS;
+  int YY_CSRParser_CHAR;
+ #endif
+ #if YY_CSRParser_DEBUG != 0
+  public:
+   int YY_CSRParser_DEBUG_FLAG;	/*  nonzero means print parse trace	*/
+ #endif
 public:
  YY_CSRParser_CLASS(YY_CSRParser_CONSTRUCTOR_PARAM);
 public:
@@ -507,23 +517,23 @@ public:
 
 
 #if YY_CSRParser_COMPATIBILITY != 0
-/* backward compatibility */
-#ifndef YYSTYPE
-#define YYSTYPE YY_CSRParser_STYPE
-#endif
+ /* backward compatibility */
+ /* Removed due to bison problems
+ /#ifndef YYSTYPE
+ / #define YYSTYPE YY_CSRParser_STYPE
+ /#endif*/
 
-#ifndef YYLTYPE
-#define YYLTYPE YY_CSRParser_LTYPE
-#endif
-#ifndef YYDEBUG
-#ifdef YY_CSRParser_DEBUG 
-#define YYDEBUG YY_CSRParser_DEBUG
-#endif
-#endif
+ #ifndef YYLTYPE
+  #define YYLTYPE YY_CSRParser_LTYPE
+ #endif
+ #ifndef YYDEBUG
+  #ifdef YY_CSRParser_DEBUG 
+   #define YYDEBUG YY_CSRParser_DEBUG
+  #endif
+ #endif
 
 #endif
 /* END */
 
-/* #line 236 "/home/02/binary/u1.luna.tools/bison++/lib/bison.h" */
-#line 529 "include/csrparser.h"
+ #line 267 "/usr/share/bison++/bison.h"
 #endif

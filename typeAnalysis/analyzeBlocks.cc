@@ -24,11 +24,12 @@
 #include <string>
 #include <map>
 #include <list>
-#include <iostream.h>
+#include <iostream>
+using namespace std;
 #include <strstream>
 #include <sys/types.h>
-#include <stdlib.h>
-#include <stdio.h>
+#include <cstdlib>
+#include <cstdio>
 #include "analyzeBlocks.h"
 
 
@@ -284,7 +285,7 @@ BBBlock::BBBlock(){
 template <class IntSize> void BBBlock::deleteListFromMap(map<IntSize, 
                                                      list<UDChain*>*>& inMap){
     
-    map<IntSize, list<UDChain*>*>::iterator mapIt;
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt;
         
     for (mapIt = inMap.begin(); mapIt != inMap.end(); ++mapIt){
 
@@ -326,7 +327,7 @@ template <class IntSize>
 		                        defUse inDefUse,
 				        map<IntSize, list<UDChain*>*>& inMap){
 
-    map<IntSize, list<UDChain*>*>::iterator mapIt = inMap.find(regNum);
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt = inMap.find(regNum);
 
     // Found!
     if (mapIt != inMap.end()) {    
@@ -402,7 +403,7 @@ template <class IntSize>
     list<UDChain*>* BBBlock::returnGenericChainListAt(IntSize regNum, 
 	                             map<IntSize, list<UDChain*>*>& inMap) {
 				  
-    map<IntSize, list<UDChain*>*>::iterator mapIt = 
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt = 
                                         inMap.find(regNum);
 
     // Found!
@@ -444,7 +445,7 @@ template <class IntSize>
 
     map<IntSize, UDChain*> returnMap;
 	
-    map<IntSize, list<UDChain*>*>::iterator mapIt;
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt;
     
     for (mapIt = inMap.begin(); mapIt != inMap.end(); ++mapIt){
 	
@@ -502,7 +503,7 @@ template <class IntSize>
     
     map<IntSize, UDChain*> returnMap;
 	
-    map<IntSize, list<UDChain*>*>::iterator mapIt;
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt;
     
     for (mapIt = inMap.begin(); mapIt != inMap.end(); ++mapIt){
 	
@@ -643,10 +644,10 @@ template <class IntSize>
 				   IntSize inVar2, 
 				   map<IntSize, list<UDChain*>*>& inMap){
 
-    map<IntSize, list<UDChain*>*>::iterator mapIt1 = 
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt1 = 
                                         inMap.find(inVar1);   
 
-    map<IntSize, list<UDChain*>*>::iterator mapIt2 = 
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt2 = 
                                         inMap.find(inVar2);   
 					
     if (mapIt1 == inMap.end() || mapIt2 == inMap.end()){
@@ -681,7 +682,7 @@ template <class IntSize>
                                           map<IntSize,list<UDChain*>*>& inMap){
 
     list <UDChain*> returnChain;	
-    map<IntSize, list<UDChain*>*>::iterator mapIt;
+    typename map<IntSize, list<UDChain*>*>::iterator mapIt;
     
     for (mapIt = inMap.begin(); mapIt != inMap.end(); ++mapIt) {
         list<UDChain*>::iterator listIt;
@@ -802,7 +803,7 @@ void CallRegInformation::addToParamRegMap(Byte regNum, UDChain* inUDChain){
 const char* CallRegInformation::outputToString(){
         
     returnStream << "CallRegInformation : \n";
-    returnStream << "Callee procedure address is : " << hex << (int) calleeProc
+    returnStream << "Callee procedure address is : " << hex << (uintptr_t) calleeProc
                  << dec <<"\n";
         
     returnStream << "Param Registers are : ";

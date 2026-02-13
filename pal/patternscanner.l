@@ -14,6 +14,7 @@
 // stuff to go in patternscanner.h 
 %header{
 #include "patternparser.h"
+#include <string.h>
 #define MAX_LINE 1024   	// the longest pattern spec line
 %}
 

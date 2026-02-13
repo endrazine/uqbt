@@ -1,5 +1,5 @@
 #define sign_extend(N,SIZE) (((int)((N) << (sizeof(unsigned)*8-(SIZE)))) >> (sizeof(unsigned)*8-(SIZE)))
-#include <assert.h>
+#include <cassert>
 
 #line 2 "machine/mc68k/decoder_low.m"
 /*==============================================================================
@@ -47,8 +47,8 @@
  * 01 Aug 01 - Mike: Added some #includes; would not compile without these
  */
 
-#include <assert.h>
-#include <stdio.h>
+#include <cassert>
+#include <cstdio>
 #include "global.h" 
 #include "decoder.h"
 #include "ss.h"

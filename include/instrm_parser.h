@@ -14,7 +14,7 @@
 #endif
 #else
 #endif
-#include <stdio.h>
+#include <cstdio>
 
 /* #line 14 "/usr/local/lib/bison.h" */
 #line 21 "include/instrm_parser.h"
@@ -23,6 +23,7 @@
 // #include "global.h"
 
 #include <iostream>
+using namespace std;
 #include <strstream>
 #include <string>
 #include <set>

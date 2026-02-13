@@ -12,9 +12,9 @@
 // 4) lines do not exceed 199 characters
 // 5) Only one label reference will appear per line
 
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>          // For isalnum()
+#include <cstdio>
+#include <cstring>
+#include <cctype>          // For isalnum()
 
 int main(int argc, char* argv[])
 {

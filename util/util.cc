@@ -39,7 +39,7 @@
 #ifdef NOFRILLS
 #include <string>
 #include <strstream.h>
-#include <stdio.h>
+#include <cstdio>
 #else
 #include "global.h" // global base types
 #include "type.h"

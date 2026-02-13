@@ -1,3 +1,5 @@
+#include <string.h>
+#include <cassert>
 #define YY_PatternParser_h_included
 
 /*  A Bison++ parser, made from pal/patternparser.y  */
@@ -434,7 +436,7 @@ private: \
     code_os.open((patFile + ".m").c_str()); \
     iterhlps = 0; \
     header_os.open((patFile + ".h").c_str()); \
-    patFile.replace(0,patFile.find_last_of('/')+1,"");
+    size_t pos439 = patFile.find_last_of('/'); if (pos439 != string::npos) patFile.replace(0, pos439+1, "");
 
 #line 77 "/home/02/binary/u1.luna.tools/bison++/lib/bison.cc"
 /* %{ and %header{ and %union, during decl */

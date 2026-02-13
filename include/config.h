@@ -1,177 +1,185 @@
+#include <cstddef>
+using std::size_t;
+#ifndef NULL
+#define NULL nullptr
+#endif
+/* include/config.h.  Generated automatically by configure.  */
 /* include/config.h.in.  Generated automatically from configure.in by autoheader.  */
 
 /* Define to empty if the keyword does not work.  */
-#undef const
+/* #undef const */
 
 /* Define if the `long double' type works.  */
-#undef HAVE_LONG_DOUBLE
+#define HAVE_LONG_DOUBLE 1
 
 /* Define if you have a working `mmap' system call.  */
-#undef HAVE_MMAP
+#define HAVE_MMAP 1
 
 /* Define if you have <sys/wait.h> that is POSIX.1 compatible.  */
-#undef HAVE_SYS_WAIT_H
+/* #undef HAVE_SYS_WAIT_H */
 
 /* Define if utime(file, NULL) sets file's timestamp to the present.  */
-#undef HAVE_UTIME_NULL
+#define HAVE_UTIME_NULL 1
 
 /* Define as __inline if that's what the C compiler calls it.  */
-#undef inline
+/* #undef inline */
 
 /* Define to `unsigned' if <sys/types.h> doesn't define.  */
-#undef size_t
+// #define size_t unsigned  // DISABLED
 
 /* Define if the `S_IS*' macros in <sys/stat.h> do not work properly.  */
-#undef STAT_MACROS_BROKEN
+/* #undef STAT_MACROS_BROKEN */
 
 /* Define if you have the ANSI C header files.  */
-#undef STDC_HEADERS
+/* #undef STDC_HEADERS */
 
 /* Define if your processor stores words with the most significant
    byte first (like Motorola and SPARC, unlike Intel and VAX).  */
-#undef WORDS_BIGENDIAN
+/* #undef WORDS_BIGENDIAN */
 
 /* The number of bytes in a char.  */
-#undef SIZEOF_CHAR
+#define SIZEOF_CHAR 1
 
 /* The number of bytes in a double.  */
-#undef SIZEOF_DOUBLE
+#define SIZEOF_DOUBLE 8
 
 /* The number of bytes in a float.  */
-#undef SIZEOF_FLOAT
+#define SIZEOF_FLOAT 4
 
 /* The number of bytes in a int.  */
-#undef SIZEOF_INT
+#define SIZEOF_INT 4
 
 /* The number of bytes in a long.  */
-#undef SIZEOF_LONG
+#define SIZEOF_LONG 8
 
 /* The number of bytes in a long double.  */
-#undef SIZEOF_LONG_DOUBLE
+#define SIZEOF_LONG_DOUBLE 16
 
 /* The number of bytes in a long long.  */
-#undef SIZEOF_LONG_LONG
+#define SIZEOF_LONG_LONG 8
 
 /* The number of bytes in a short.  */
-#undef SIZEOF_SHORT
+#define SIZEOF_SHORT 2
 
 /* Define if you have the getexecname function.  */
-#undef HAVE_GETEXECNAME
+/* #undef HAVE_GETEXECNAME */
 
 /* Define if you have the getpagesize function.  */
-#undef HAVE_GETPAGESIZE
+#define HAVE_GETPAGESIZE 1
 
 /* Define if you have the mkdir function.  */
-#undef HAVE_MKDIR
+#define HAVE_MKDIR 1
 
 /* Define if you have the rmdir function.  */
-#undef HAVE_RMDIR
+#define HAVE_RMDIR 1
 
 /* Define if you have the socket function.  */
-#undef HAVE_SOCKET
+#define HAVE_SOCKET 1
 
 /* Define if you have the strdup function.  */
-#undef HAVE_STRDUP
+#define HAVE_STRDUP 1
 
 /* Define if you have the strspn function.  */
-#undef HAVE_STRSPN
+#define HAVE_STRSPN 1
 
 /* Define if you have the strstr function.  */
-#undef HAVE_STRSTR
+#define HAVE_STRSTR 1
 
 /* Define if you have the strtol function.  */
-#undef HAVE_STRTOL
+#define HAVE_STRTOL 1
 
 /* Define if you have the uname function.  */
-#undef HAVE_UNAME
+#define HAVE_UNAME 1
 
 /* Define if you have the <byteswap.h> header file.  */
-#undef HAVE_BYTESWAP_H
+#define HAVE_BYTESWAP_H 1
 
 /* Define if you have the <elf.h> header file.  */
-#undef HAVE_ELF_H
+#define HAVE_ELF_H 1
 
 /* Define if you have the <fcntl.h> header file.  */
-#undef HAVE_FCNTL_H
+#define HAVE_FCNTL_H 1
 
 /* Define if you have the <jni.h> header file.  */
-#undef HAVE_JNI_H
+/* #undef HAVE_JNI_H */
 
 /* Define if you have the <jni_md.h> header file.  */
-#undef HAVE_JNI_MD_H
+/* #undef HAVE_JNI_MD_H */
 
 /* Define if you have the <libelf.h> header file.  */
-#undef HAVE_LIBELF_H
+#define HAVE_LIBELF_H 1
 
 /* Define if you have the <libelf/libelf.h> header file.  */
-#undef HAVE_LIBELF_LIBELF_H
+/* #undef HAVE_LIBELF_LIBELF_H */
 
 /* Define if you have the <link.h> header file.  */
-#undef HAVE_LINK_H
+#define HAVE_LINK_H 1
 
 /* Define if you have the <malloc.h> header file.  */
-#undef HAVE_MALLOC_H
+#define HAVE_MALLOC_H 1
 
 /* Define if you have the <sys/auxv.h> header file.  */
-#undef HAVE_SYS_AUXV_H
+#define HAVE_SYS_AUXV_H 1
 
 /* Define if you have the <sys/elf_SPARC.h> header file.  */
-#undef HAVE_SYS_ELF_SPARC_H
+/* #undef HAVE_SYS_ELF_SPARC_H */
 
 /* Define if you have the <sys/link.h> header file.  */
-#undef HAVE_SYS_LINK_H
+/* #undef HAVE_SYS_LINK_H */
 
 /* Define if you have the <sys/time.h> header file.  */
-#undef HAVE_SYS_TIME_H
+#define HAVE_SYS_TIME_H 1
 
 /* Define if you have the <unistd.h> header file.  */
-#undef HAVE_UNISTD_H
+#define HAVE_UNISTD_H 1
 
 /* Define if you have the elf library (-lelf).  */
-#undef HAVE_LIBELF
+#define HAVE_LIBELF 1
 
 /* Define if you have the socket library (-lsocket).  */
-#undef HAVE_LIBSOCKET
+/* #undef HAVE_LIBSOCKET */
 
 /* Define if you have the stdc++ library (-lstdc++).  */
-#undef HAVE_LIBSTDC__
+#define HAVE_LIBSTDC__ 1
 
 /* Target C compiler command line  */
-#undef TARGET_CC_PATH
+#define TARGET_CC_PATH "/usr/bin/gcc"
 
 /* Target assembler prog  */
-#undef TARGET_AS_PATH
+#define TARGET_AS_PATH "/usr/bin/as"
 
 /* Target objcopy prog  */
-#undef TARGET_OBJCOPY_PATH
+#define TARGET_OBJCOPY_PATH "/usr/bin/objcopy"
 
 /* Path to jasmin  */
-#undef TARGET_JASMIN_PATH
+#define TARGET_JASMIN_PATH ""
 
 /* Path to head  */
-#undef TARGET_HEAD_PATH
+#define TARGET_HEAD_PATH "/usr/bin/head"
 
 /* Target uses GNU ld  */
-#undef TARGET_GNU_LD
+#define TARGET_GNU_LD 1
 
 /* PalmOS object translator  */
-#undef TARGET_OBJRES_PATH
+/* #undef TARGET_OBJRES_PATH */
 
 /* PalmOS PRC generator  */
-#undef TARGET_BUILDPRC_PATH
+/* #undef TARGET_BUILDPRC_PATH */
 
 /* Auxiliary vector structure  */
-#undef AUXV_T
+/* #undef AUXV_T */
 
 /* Elf32_Versym  */
-#undef HAVE_ELF32_VERSYM
+/* #undef HAVE_ELF32_VERSYM */
 
 /* Path to VPO optimizer  */
-#undef TARGET_VPO_PATH
+#define TARGET_VPO_PATH ""
 
 /* Source architecture  */
-#undef SRC
+#ifndef SRC
+#define SRC PENT
+#endif
 
 /* Target architecture  */
-#undef TGT
+#define TGT SPARC
 

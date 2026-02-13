@@ -793,15 +793,15 @@ void HRTL::forwardSubs()
 
     // Now see if the assignments to the temps can go. Delete any entries from
     // the map for those that can't go
-    for (mm = temps.begin(); mm != temps.end(); mm++) {
+    for (mm = temps.begin(); mm != temps.end(); ) {
+        bool erased = false;
         for (it = rtlist.begin(); it != rtlist.end(); it++) {
             if ((*it)->getKind() == RTASSGN) {
                 RTAssgn* pRT = (RTAssgn*)(*it);
                 SemStr* rhs = pRT->getRHS();
                 if (rhs->search(mm->first, replace)) {
-                    // Note: map::erase seems to return a void! So can't do the
-                    // usual and safe mm = temps.erase(mm)
-                    temps.erase(mm);
+                    mm = temps.erase(mm);
+                    erased = true;
                     break;
                 }
                 // Temps can also appear on the LHS, e.g. as m[r[tmp]], but
@@ -809,7 +809,8 @@ void HRTL::forwardSubs()
                 SemStr* lhs = pRT->getRHS();
                 if ((!(*lhs == mm->first)) &&
                   (lhs->search(mm->first, replace))) {
-                    temps.erase(mm);
+                    mm = temps.erase(mm);
+                    erased = true;
                     break;
                 }
             } else if ((*it)->getKind() == RTFLAGCALL) {
@@ -817,11 +818,13 @@ void HRTL::forwardSubs()
                 RTFlagCall* pRT = (RTFlagCall*)(*it);
                 srch = mm->first;
                 if (pRT->searchAll(srch, result)) {
-                    temps.erase(mm);
+                    mm = temps.erase(mm);
+                    erased = true;
                     break;
                 }
             }
         }
+        if (!erased) ++mm;
     }
 
     // Any entries left in the map can have their assignments deleted

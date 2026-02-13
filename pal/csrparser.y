@@ -907,9 +907,11 @@ void CSRParser::setScope(list<string>& logues, Logue::TYPE type,
             scope.swap(newScope);
             */
             for (set<string>::iterator it = scope.begin();
-                it != scope.end();it++)
+                it != scope.end();)
                 if (formals.find(*it) == formals.end())
-                    scope.erase(it);
+                    it = scope.erase(it);
+                else
+                    ++it;
         }
     }
 }

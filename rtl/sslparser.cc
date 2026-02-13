@@ -77,7 +77,7 @@ void *alloca ();
 #define const
 #endif
 #endif
-#include <stdio.h>
+#include <cstdio>
 #define YYBISON 1  
 
 /* #line 73 "/usr/local/lib/bison.cc" */
@@ -2041,7 +2041,7 @@ case 67:
 case 68:
 #line 692 "rtl/sslparser.y"
 {
-            unsigned i;
+            size_t i;
             InsNameElem *temp;
             string nm = yyvsp[0].str;
             

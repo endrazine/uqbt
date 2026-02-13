@@ -1,0 +1,18 @@
+# Build artifacts
+*.o
+*.a
+*.bak
+
+# Parser outputs
+*.output
+
+# Generated binaries (except our tools)
+/uqbt
+/uqbt-old
+
+# Test output dirs
+uqbt.*.i386/
+uqbt.*.sparc/
+
+# Temp files
+.depend

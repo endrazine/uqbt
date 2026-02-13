@@ -304,7 +304,7 @@ struct sparc_enc_t {
   void (*retl)(void);
   void (*restore_)(void);
   void (*save_)(void);
-  void (*not)(unsigned /* [0..31] */ rd);
+  void (*not_op)(unsigned /* [0..31] */ rd);
   void (*not2)(unsigned /* [0..31] */ rs1, unsigned /* [0..31] */ rd);
   void (*neg)(unsigned /* [0..31] */ rd);
   void (*neg2)(unsigned /* [0..31] */ rs2, unsigned /* [0..31] */ rd);

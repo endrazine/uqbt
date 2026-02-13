@@ -134,7 +134,7 @@ bool OutputFile::link(bool bBlockMoveReqd, int sizeBSSdata)
 
     ofstream mf;
     mf.open((progOptions.outDir + "Makefile").c_str());
-    if (mf == NULL) {
+    if (!mf) {
         error("Could not open Makefile for writing");
         return false;
     }
@@ -497,7 +497,7 @@ bool OutputFile::link(bool bBlockMoveReqd, int sizeBSSdata)
 void OutputFile::emitVPOUtilFile() {
     ofstream uf;
     uf.open((progOptions.outDir + "_util.c").c_str());
-    if (uf == NULL) {
+    if (!uf) {
         error("emitVPOUtilFile: Could not open _util.c for writing");
         return;
     }
@@ -514,6 +514,7 @@ typedef struct {
 #if __GNUC__ >= 3
 namespace std {
 #endif
+template<>
 struct less<TEMP_EL> : public binary_function<TEMP_EL, TEMP_EL, bool> {
   bool operator() (const TEMP_EL& x, const TEMP_EL& y) const
     {return x.nat < y.nat;}

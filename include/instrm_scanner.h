@@ -47,7 +47,7 @@
 #define YY_PROTO(proto) ()
 #endif
 #endif
-#include <stdio.h>
+#include <cstdio>
 
 
 
@@ -75,7 +75,8 @@ public: \
 
 #ifdef YY_USE_CLASS
 #ifdef YY_InstrmScanner_IOSTREAM
-#include <iostream.h>
+#include <iostream>
+using namespace std;
 #define YY_InstrmScanner_IFILE  istream
 #define YY_InstrmScanner_OFILE ostream 
 #define YY_InstrmScanner_ERRFILE cerr

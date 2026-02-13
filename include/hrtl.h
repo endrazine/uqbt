@@ -408,7 +408,7 @@ class HLCall: public HLJump {
 public:
     HLCall(ADDRESS instNativeAddr, int returnTypeSize = 0,
            list<RT*>* listRT = NULL);
-    HLCall::~HLCall();
+    ~HLCall();
 
     // Make a deep copy, and make the copy a derived object if needed.
     virtual HRTL* clone() const;

@@ -54,7 +54,7 @@
  * RETURNS:       <N/a>
  *============================================================================*/
 FrontEnd::FrontEnd(int delta, ADDRESS uUpper, NJMCDecoder& decoder)
- : delta(delta), uUpper(uUpper), decoder(decoder)
+ : delta(delta), uUpper(uUpper), decoder(decoder), NOP_SIZE(0), NOP_INST(0)
 {
 }
 

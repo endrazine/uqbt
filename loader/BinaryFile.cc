@@ -50,7 +50,7 @@
 #include "PalmBinaryFile.h"
 #include "HpSomBinaryFile.h"
 #include "ExeBinaryFile.h"
-#include <stdio.h>
+#include <cstdio>
 
 
 BinaryFile::BinaryFile(bool bArch /*= false*/)

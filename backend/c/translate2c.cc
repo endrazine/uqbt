@@ -308,12 +308,13 @@ string Translate::processRegOf(const SemStr* pLoc, Type cType)
             ostrstream ost;
             ost << "Can't handle r[ expression ]: " << *pLoc;
             error(str(ost));
-            assert (idx == idPlus);
+            return string("0 /* unhandled indirect reg */");
         }
         SemStr* pTerm1 = pLoc->getSubExpr(0);
         SemStr* pTerm2 = pLoc->getSubExpr(1);
-        assert (pTerm1->getFirstIdx() == idIntConst);
-        assert (pTerm2->getFirstIdx() == idIntConst);
+        if (pTerm1->getFirstIdx() != idIntConst || pTerm2->getFirstIdx() != idIntConst) {
+            return string("0 /* unhandled complex reg expr */");
+        }
         num = pTerm1->getSecondIdx() + pTerm2->getSecondIdx();
     }
     // Registers are now counted in a special pass before the main translation
@@ -471,6 +472,11 @@ string Translate::xlateBinaryOp(int idx)
         case idGtrEqUns:return  string(">=");
         case idAnd:     return  string("&&");
         case idOr :     return  string("||");
+        // Rotate operations - approximate as shifts (C has no rotate operator)
+        case idRotateL: return  string("<<");
+        case idRotateR: return  string(">>");
+        case idRotateLC:return  string("<<");   // Rotate left through carry
+        case idRotateRC:return  string(">>");   // Rotate right through carry
         //case idAt:        return  string(">>");
         default:
             ostrstream ost;
@@ -502,7 +508,7 @@ string Translate::processCodeAddr(const SemStr* pExp)
     // Get a host pointer to k, if in the code section
     const char* last; int delta;
     const char* p = (const char*) prog.getCodeInfo((ADDRESS)k, last, delta);
-    if (isFuncPrologue((ADDRESS)p)) {
+    if (isFuncPrologue((ADDRESS)(uintptr_t)p)) {
         // We have a pointer to code. Find out if it's already decoded
         UserProc* proc = (UserProc*)prog.findProc(k);
         if (proc)
@@ -516,7 +522,7 @@ string Translate::processCodeAddr(const SemStr* pExp)
             if (proc == 0)
                 return str(ost);
             NJMCDecoder decoder(prog.RTLDict, prog.csrSrc);
-            FrontEndSrc fe(delta, (ADDRESS)(last-delta), decoder);
+            FrontEndSrc fe(delta, (ADDRESS)(uintptr_t)(last-delta), decoder);
             decodeProc(k, fe);
             ost << proc->getName();
             // HACK For now, assume that all callbacks return a bool (int8)
@@ -1085,6 +1091,7 @@ void Translate::emitFunc(UserProc* proc, bool spec)
 
     // #include "uqbt.h"
     of << "#include \"uqbt.h\"\n";
+    cerr << "DEBUG emitFunc: writing to of, good=" << of.good() << " Name=" << progOptions.outDir + proc->getName() + ".c" << endl;
 
 #if TGT == MC68K
     if (strcmp(proc->getName(), "PilotMain") == 0) {
@@ -1282,6 +1289,7 @@ bool Translate::processHL(const HRTL* pRTL, PBB pBB, Proc* proc)
             const HLJump* jump = static_cast<const HLJump*>(pRTL);
             // Check if fixed dest
             if (jump->getDest()->getFirstIdx() == idIntConst) {
+                if (pBB->getOutEdges().empty()) { os << "\t/* goto: missing outedge */\n"; break; }
                 int label = pBB->getOutEdges()[0]->getLabel();
                 os << "\tgoto L" << dec << label << ";\n";
             }
@@ -1377,6 +1385,7 @@ bool Translate::processHL(const HRTL* pRTL, PBB pBB, Proc* proc)
                     break;          // Leave it alone
             }
             os << processExpr(pCond, condType);
+            if (pBB->getOutEdges().empty()) { os << "\t/* goto: missing outedge */\n"; break; }
             int label = pBB->getOutEdges()[0]->getLabel();
             os << ") goto L" << dec << label << ";\n";
             // If the "fall through" outedge doesn't really fall through, the
@@ -1500,6 +1509,7 @@ bool Translate::processHL(const HRTL* pRTL, PBB pBB, Proc* proc)
             // Could be a call/restore
             if (pBB->isJumpReqd()) {
                 // Emit goto Ldest;
+                if (pBB->getOutEdges().empty()) { os << "\t/* goto: missing outedge */\n"; break; }
                 int label = pBB->getOutEdges()[0]->getLabel();
                 os << "\tgoto L" << dec << label << ";\n";
             }
@@ -1550,6 +1560,7 @@ void Translate::emitBBCode(PBB pBB, UserProc* proc, int nest /* = 0 */,
     }
 
     HRTLList_CIT it;
+    cerr << "DEBUG emitBBCode: addr=" << hex << pBB->getLowAddr() << " HRTLs=" << pBB->getHRTLs()->size() << endl;
     for (it = pBB->getHRTLs()->begin(); it != pBB->getHRTLs()->end(); it++) {
         // Set the address for error messages
         uAddr = (*it)->getAddress();
@@ -2037,6 +2048,7 @@ void Translate::translate2c(UserProc* proc, bool spec)
     regNumbers.clear();
     // Need to empty os here!!
     temps.clear();
+    os.freeze(false); os.seekp(0);
     Cfg* pCfg = proc->getCFG();
     useSwap2 = false; useSwap4 = false; useSwap8 = false;
     this->proc = proc;
@@ -2050,6 +2062,7 @@ void Translate::translate2c(UserProc* proc, bool spec)
 
     // First need the name of the output (.c) file
     string Name = progOptions.outDir + proc->getName() + string(".c");
+    of.clear();
     of.open(Name.c_str());
     if (!of)
     {
@@ -2070,6 +2083,7 @@ void Translate::translate2c(UserProc* proc, bool spec)
 
     BB_CIT bbit;
     PBB pBB = pCfg->getFirstBB(bbit);       // Get the BB for the first BB
+    cerr << "DEBUG translate2c: entryBB=" << proc->getEntryBB() << " firstBB=" << pBB << endl;
     // If the first BB is not the entry point, put a label at the real entry BB
     // Note: using -S, it is possible for a proc to have no BBs, so pBB may be
     // NULL here
@@ -2079,6 +2093,7 @@ void Translate::translate2c(UserProc* proc, bool spec)
     while (pBB)
     {
         int label = pBB->getLabel();
+        cerr << "DEBUG BB: addr=" << hex << pBB->getLowAddr() << " type=" << pBB->getType() << endl;
         if (label)
             // Emit a label for the start of this BB
             os << "L" << dec << label << ":";
@@ -2089,6 +2104,7 @@ void Translate::translate2c(UserProc* proc, bool spec)
         if ((pBB->getType() == FALL) && (pBB->isJumpReqd())) {
             // Other types handled elsewhere. Problem is knowing which outedge
             // is the fallthrough one
+            if (pBB->getOutEdges().empty()) { os << "\t/* goto: missing outedge */\n"; break; }
             int label = pBB->getOutEdges()[0]->getLabel();
             os << "\tgoto L" << dec << label << ";\n";
         }

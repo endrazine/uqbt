@@ -34,6 +34,7 @@ public:
 
     // Comparisons
     bool        operator==(const Type& other) const;    // Considers sign
+    bool        operator!=(const Type& other) const { return !(*this == other); }
     bool        operator-=(const Type& other) const;    // Ignores sign
     bool        operator< (const Type& other) const;    // Considers sign
     bool        operator<<(const Type& other) const;    // Ignores sign 
